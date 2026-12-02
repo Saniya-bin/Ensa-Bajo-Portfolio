@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ensa Bajo · Strategy &amp; Commercial Leader · Technology, Telecom &amp; AI</title>
+<meta name="description" content="Ensa Bajo · Strategy and commercial leader who has owned C-suite accounts, led multi-country programs and founded a venture across technology, telecom and automotive. MBA, IMD Switzerland 2026; strategy consulting for PMI and Cisco." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --ink:#0A0C12;
+  --ink-2:#0F121C;
+  --panel:#141826;
+  --panel-2:#1A1F30;
+  --line:rgba(255,255,255,0.08);
+  --line-strong:rgba(255,255,255,0.16);
+  --txt:#EAEDF5;
+  --txt-dim:#A6AEC2;
+  --txt-faint:#6F7793;
+  --gold:#C9A55C;
+  --gold-soft:#E4C988;
+  --accent:#5B8CFF;
+  --accent-soft:#8FB0FF;
+  --emerald:#3FD6A8;
+  --radius:18px;
+  --maxw:1180px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);
+  color:var(--txt);
+  font-family:'Inter',system-ui,sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(900px 600px at 78% -8%, rgba(91,140,255,0.14), transparent 60%),
+    radial-gradient(700px 520px at 6% 12%, rgba(201,165,92,0.10), transparent 55%),
+    radial-gradient(800px 700px at 50% 120%, rgba(63,214,168,0.06), transparent 60%);
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;position:relative;z-index:1}
+h1,h2,h3,.serif{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-0.01em;line-height:1.05}
+.mono{font-family:'JetBrains Mono',monospace}
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.28em;
+  text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);opacity:.7;display:inline-block}
+
+/* ---------- NAV ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 28px;transition:all .4s var(--ease);
+  border-bottom:1px solid transparent;
+}
+nav.scrolled{
+  background:rgba(10,12,18,0.78);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);padding:12px 28px;
+}
+.brand{font-family:'Fraunces',serif;font-weight:600;font-size:19px;letter-spacing:-0.01em;display:flex;align-items:center;gap:10px}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+.nav-links{display:flex;gap:34px;align-items:center}
+.nav-links a{font-size:13.5px;color:var(--txt-dim);font-weight:500;transition:color .2s;position:relative}
+.nav-links a:hover{color:var(--txt)}
+.nav-cta{
+  border:1px solid var(--line-strong);padding:9px 18px;border-radius:100px;font-size:13px;
+  color:var(--txt)!important;transition:all .25s var(--ease);
+}
+.nav-cta:hover{background:var(--gold);color:var(--ink)!important;border-color:var(--gold)}
+.menu-btn{display:none;background:none;border:1px solid var(--line-strong);color:var(--txt);
+  width:42px;height:38px;border-radius:10px;cursor:pointer;font-size:18px}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100vh;display:flex;align-items:center;padding:150px 0 80px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:60px;align-items:center}
+.hero .loc{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:var(--txt-dim);
+  border:1px solid var(--line);padding:7px 15px;border-radius:100px;margin-bottom:26px;background:rgba(255,255,255,0.02)}
+.hero .loc .pulse{width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 10px var(--emerald);
+  animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-size:clamp(46px,7vw,86px);font-weight:600;margin-bottom:8px}
+.hero h1 .grad{background:linear-gradient(100deg,var(--gold-soft),var(--gold) 55%,#9a7b39);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .role{font-size:clamp(17px,2.2vw,23px);color:var(--txt);font-weight:500;margin:18px 0 0;font-family:'Fraunces',serif;font-style:italic;opacity:.92}
+.hero .lede{font-size:17px;color:var(--txt-dim);max-width:560px;margin:26px 0 36px;line-height:1.7}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:100px;font-size:14.5px;
+  font-weight:600;transition:all .3s var(--ease);cursor:pointer;border:1px solid transparent}
+.btn-primary{background:var(--gold);color:var(--ink)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(201,165,92,.35)}
+.btn-ghost{border-color:var(--line-strong);color:var(--txt)}
+.btn-ghost:hover{border-color:var(--txt);background:rgba(255,255,255,0.04)}
+
+.hero-portrait{position:relative;justify-self:center}
+.portrait-frame{position:relative;width:360px;height:470px;border-radius:26px;overflow:hidden;
+  border:1px solid var(--line-strong);
+  background:linear-gradient(160deg,var(--panel),var(--ink-2));
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.85);}
+.portrait-frame::before{content:"";position:absolute;inset:0;border-radius:26px;padding:1px;z-index:3;pointer-events:none;
+  background:linear-gradient(160deg,rgba(201,165,92,.7),transparent 45%,rgba(91,140,255,.4));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;}
+.portrait-frame img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;position:relative;z-index:1;
+  filter:saturate(1.02) contrast(1.02)}
+.portrait-glow{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,transparent 55%,rgba(10,12,18,.55))}
+.float-badge{position:absolute;display:flex;flex-direction:column;gap:2px;z-index:4;
+  background:rgba(15,18,28,.82);backdrop-filter:blur(14px);border:1px solid var(--line-strong);
+  border-radius:14px;padding:14px 18px;box-shadow:0 18px 40px -14px rgba(0,0,0,.7)}
+.float-badge .fb-n{font-family:'Fraunces',serif;font-size:30px;font-weight:600;color:var(--gold-soft);line-height:1}
+.float-badge .fb-n .fb-s{font-size:14px;color:var(--txt-dim)}
+.float-badge .fb-l{font-size:11.5px;color:var(--txt-dim);max-width:120px;line-height:1.3}
+.fb-top{top:34px;left:-46px}
+.fb-bot{bottom:30px;right:-42px}
+
+/* ---------- SECTION SHELL ---------- */
+section{padding:110px 0;position:relative}
+.sec-head{max-width:720px;margin-bottom:60px}
+.sec-head h2{font-size:clamp(32px,4.6vw,52px);margin:18px 0 16px;font-weight:600}
+.sec-head p{font-size:17px;color:var(--txt-dim);line-height:1.7}
+.divline{height:1px;background:linear-gradient(90deg,var(--line-strong),transparent);margin:0 0 0}
+
+/* ---------- METRICS ---------- */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.metric{
+  background:linear-gradient(160deg,var(--panel),var(--ink-2));border:1px solid var(--line);
+  border-radius:var(--radius);padding:30px 26px;position:relative;overflow:hidden;transition:all .4s var(--ease);
+}
+.metric:hover{border-color:var(--line-strong);transform:translateY(-5px)}
+.metric::after{content:"";position:absolute;top:0;left:0;width:100%;height:3px;
+  background:linear-gradient(90deg,var(--gold),transparent);opacity:.6}
+.metric .num{font-family:'Fraunces',serif;font-size:54px;font-weight:600;line-height:1;color:var(--txt);
+  display:flex;align-items:baseline;gap:3px}
+.metric .num .sfx{font-size:28px;color:var(--gold)}
+.metric .cap{margin-top:14px;font-size:14px;color:var(--txt-dim);line-height:1.5}
+
+/* ---------- TIMELINE / EXPERIENCE ---------- */
+.exp-list{display:flex;flex-direction:column;gap:22px}
+.exp{
+  display:grid;grid-template-columns:200px 1fr;gap:40px;
+  background:linear-gradient(160deg,rgba(20,24,38,.7),rgba(15,18,28,.55));
+  border:1px solid var(--line);border-radius:var(--radius);padding:34px 36px;transition:all .4s var(--ease);
+  position:relative;overflow:hidden;
+}
+.exp:hover{border-color:var(--gold);background:linear-gradient(160deg,rgba(26,31,48,.85),rgba(15,18,28,.6))}
+.exp:hover .exp-co{color:var(--gold-soft)}
+.exp-meta .yr{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--gold);letter-spacing:.05em}
+.exp-meta .geo{font-size:13px;color:var(--txt-faint);margin-top:8px;display:flex;flex-direction:column;gap:3px}
+.exp-co{font-family:'Fraunces',serif;font-size:25px;font-weight:600;transition:color .3s}
+.exp-role{font-size:14.5px;color:var(--txt-dim);font-weight:500;margin:4px 0 18px}
+.exp ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.exp ul li{font-size:14.5px;color:var(--txt-dim);padding-left:22px;position:relative;line-height:1.6}
+.exp ul li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;
+  background:var(--gold);opacity:.8}
+.exp ul li b{color:var(--txt);font-weight:600}
+.tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent-soft);
+  border:1px solid rgba(91,140,255,.3);padding:3px 10px;border-radius:100px;margin:14px 8px 0 0;background:rgba(91,140,255,.06)}
+
+/* ---------- ADVISORY ---------- */
+.adv-band{background:linear-gradient(180deg,transparent,rgba(91,140,255,.04),transparent)}
+.adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.adv{
+  background:linear-gradient(165deg,var(--panel),var(--ink-2));border:1px solid var(--line);
+  border-radius:var(--radius);padding:30px;transition:all .4s var(--ease);position:relative;overflow:hidden;
+}
+.adv:hover{transform:translateY(-6px);border-color:var(--accent)}
+.adv .ico{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  background:rgba(91,140,255,.1);border:1px solid rgba(91,140,255,.25);margin-bottom:20px}
+.adv .ico svg{width:26px;height:26px;stroke:var(--accent-soft);fill:none;stroke-width:1.6}
+.adv h3{font-size:20px;font-weight:600;margin-bottom:10px}
+.adv p{font-size:14px;color:var(--txt-dim);line-height:1.6}
+.adv .pill{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--emerald);background:rgba(63,214,168,.08);border:1px solid rgba(63,214,168,.25);
+  padding:4px 11px;border-radius:100px;display:inline-block;margin-top:18px}
+.adv-note{margin-top:34px;display:flex;align-items:center;gap:14px;color:var(--txt-dim);font-size:14.5px}
+.adv-note .badge{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);
+  border:1px solid var(--line-strong);padding:7px 14px;border-radius:100px;white-space:nowrap}
+
+/* ---------- GLOBAL FOOTPRINT ---------- */
+.globe{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.flag-grid{display:flex;flex-wrap:wrap;gap:12px}
+.flag{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:100px;
+  padding:9px 16px;font-size:14px;color:var(--txt);background:rgba(255,255,255,0.02);transition:all .3s var(--ease)}
+.flag:hover{border-color:var(--gold);transform:translateY(-3px)}
+.flag .em{font-size:18px}
+.foot-stats{display:flex;flex-direction:column;gap:24px}
+.foot-stat{border-left:2px solid var(--gold);padding-left:18px}
+.foot-stat .n{font-family:'Fraunces',serif;font-size:34px;font-weight:600;color:var(--gold-soft)}
+.foot-stat .l{font-size:14px;color:var(--txt-dim)}
+
+/* ---------- EDUCATION ---------- */
+.edu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.edu{display:flex;gap:20px;align-items:flex-start;background:linear-gradient(160deg,var(--panel),var(--ink-2));
+  border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:all .35s var(--ease)}
+.edu:hover{border-color:var(--line-strong);transform:translateY(-4px)}
+.edu .yr{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--gold);min-width:54px;padding-top:3px}
+.edu h3{font-size:18px;font-weight:600;margin-bottom:5px;line-height:1.25}
+.edu .inst{font-size:14px;color:var(--txt-dim)}
+.edu .ctry{font-size:12.5px;color:var(--txt-faint);margin-top:3px}
+.edu.featured{background:linear-gradient(160deg,rgba(201,165,92,.14),var(--ink-2));border-color:rgba(201,165,92,.4)}
+
+/* ---------- SKILLS ---------- */
+.skills-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px}
+.skill-chips{display:flex;flex-wrap:wrap;gap:11px}
+.chip{font-size:13.5px;color:var(--txt);border:1px solid var(--line);padding:10px 16px;border-radius:11px;
+  background:rgba(255,255,255,0.02);transition:all .3s var(--ease)}
+.chip:hover{border-color:var(--gold);color:var(--gold-soft);background:rgba(201,165,92,.06)}
+.cert-block{display:flex;flex-direction:column;gap:18px}
+.cert-cat .ct{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:10px}
+.cert-cat p{font-size:14px;color:var(--txt-dim);line-height:1.6}
+.lang-row{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
+.lang{display:flex;flex-direction:column;gap:3px}
+.lang .ln{font-family:'Fraunces',serif;font-size:19px;font-weight:600}
+.lang .lv{font-size:12.5px;color:var(--txt-faint)}
+
+/* ---------- PROJECTS ---------- */
+.proj-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.proj{background:linear-gradient(165deg,var(--panel),var(--ink-2));border:1px solid var(--line);
+  border-radius:var(--radius);padding:26px 24px;transition:all .4s var(--ease);position:relative;overflow:hidden}
+.proj:hover{transform:translateY(-6px);border-color:var(--emerald)}
+.proj .pn{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--txt-faint);margin-bottom:16px}
+.proj h3{font-size:17px;font-weight:600;line-height:1.25;margin-bottom:10px}
+.proj p{font-size:13.5px;color:var(--txt-dim);line-height:1.55}
+.proj .stat{font-family:'Fraunces',serif;font-size:30px;font-weight:600;color:var(--emerald);margin-top:14px;display:block;line-height:1}
+.proj .ptag{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent-soft);margin-top:14px;display:block}
+@media(max-width:1100px){.proj-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:920px){.proj-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- CERTIFICATIONS ---------- */
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.certcard{background:linear-gradient(165deg,var(--panel),var(--ink-2));border:1px solid var(--line);
+  border-radius:var(--radius);padding:26px;transition:all .35s var(--ease)}
+.certcard:hover{border-color:var(--gold);transform:translateY(-4px)}
+.certcard .ch{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.certcard .ch .ci{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  background:rgba(201,165,92,.1);border:1px solid rgba(201,165,92,.28);font-size:18px}
+.certcard .ch .ct{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.certcard ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.certcard ul li{font-size:13.5px;color:var(--txt-dim);padding-left:18px;position:relative;line-height:1.45}
+.certcard ul li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-size:12px;top:1px}
+@media(max-width:920px){.cert-grid{grid-template-columns:1fr}}
+
+/* ---------- RECOGNITION ---------- */
+.rec-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:50px;align-items:start}
+.pub-list{display:flex;flex-direction:column;gap:14px}
+.pub{display:flex;gap:18px;align-items:flex-start;background:linear-gradient(160deg,var(--panel),var(--ink-2));
+  border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;transition:all .35s var(--ease)}
+.pub:hover{border-color:var(--line-strong);transform:translateX(4px)}
+.pub.award{background:linear-gradient(160deg,rgba(201,165,92,.13),var(--ink-2));border-color:rgba(201,165,92,.4)}
+.pub .yr{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);min-width:42px;padding-top:3px}
+.pub h3{font-size:15.5px;font-weight:600;line-height:1.4;margin-bottom:5px}
+.pub .ven{font-size:12.5px;color:var(--txt-faint)}
+.pub .award-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink);background:var(--gold);padding:3px 9px;border-radius:100px;margin-top:9px;font-weight:600}
+.quote{background:linear-gradient(165deg,var(--panel),var(--ink-2));border:1px solid var(--line);
+  border-radius:var(--radius);padding:32px;position:relative}
+.quote .mark{font-family:'Fraunces',serif;font-size:64px;color:var(--gold);line-height:.4;opacity:.5}
+.quote p{font-family:'Fraunces',serif;font-style:italic;font-size:18px;line-height:1.6;color:var(--txt);margin:8px 0 20px}
+.quote .who{font-size:13.5px;color:var(--txt-dim)}
+.quote .who b{color:var(--gold-soft);font-weight:600}
+.community{margin-top:18px;font-size:14px;color:var(--txt-dim);border-left:2px solid var(--accent);padding-left:16px;line-height:1.6}
+@media(max-width:920px){.rec-grid{grid-template-columns:1fr;gap:30px}}
+
+/* ---------- CONTACT ---------- */
+.cta{text-align:center;padding:130px 0}
+.cta h2{font-size:clamp(34px,5.5vw,64px);max-width:880px;margin:18px auto 22px}
+.cta p{font-size:18px;color:var(--txt-dim);max-width:560px;margin:0 auto 40px}
+.cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--txt-faint);font-size:13px}
+footer .fl{display:flex;gap:24px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+footer .fl a:hover{color:var(--gold)}
+
+/* ---------- REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}
+.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:920px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .adv-grid{grid-template-columns:1fr}
+  .globe{grid-template-columns:1fr;gap:36px}
+  .edu-grid{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:1fr;gap:36px}
+  .exp{grid-template-columns:1fr;gap:18px;padding:28px}
+  .nav-links{display:none}
+  .nav-links.open{display:flex;position:absolute;top:64px;right:18px;flex-direction:column;
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 26px;gap:18px;min-width:200px}
+  .menu-btn{display:block}
+}
+@media(max-width:520px){
+  .metrics{grid-template-columns:1fr}
+  .wrap{padding:0 20px}
+  section{padding:80px 0}
+  .portrait-frame{width:280px;height:350px}
+  .fb-top{left:-12px}
+  .fb-bot{right:-10px}
+  .proj-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#top" class="brand"><span class="dot"></span>Ensa Bajo</a>
+  <div class="nav-links" id="navlinks">
+    <a href="#impact">Impact</a>
+    <a href="#experience">Experience</a>
+    <a href="#advisory">Advisory</a>
+    <a href="#global">Global</a>
+    <a href="#education">Education</a>
+    <a href="#recognition">Research</a>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+  </div>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="loc"><span class="pulse"></span> Lausanne, Switzerland · Available 2026 · Open to strategy &amp; leadership roles globally</div>
+      <div class="eyebrow reveal">Strategy · Commercial Leadership · Transformation</div>
+      <h1 class="reveal d1">Ensa <span class="grad">Bajo</span></h1>
+      <p class="role reveal d1">I set direction where technology meets the market, and lead the people and partners who deliver it.</p>
+      <p class="lede reveal d2">A leader who has owned <b>C-suite relationships with Volkswagen and Stellantis</b>, led multi-country programs with <b>AT&amp;T, T-Mobile, Qualcomm and MediaTek</b>, founded a venture, and led presidential state visits to 8 countries. At IMD I advised <b>PMI</b> on its AI strategy in procurement and <b>Cisco's Wireless CTO team</b> on a new market entry. Ten years on four continents, with an engineer's grounding.</p>
+      <div class="hero-cta reveal d3">
+        <a href="#contact" class="btn btn-primary">Let's connect →</a>
+        <a href="#experience" class="btn btn-ghost">View track record</a>
+        <a href="Ensa-Bajo-CV.pdf" download class="btn btn-ghost">↓ Download CV</a>
+      </div>
+    </div>
+    <div class="hero-portrait reveal d2">
+      <div class="portrait-frame">
+        <img src="ensa-bajo.jpg" alt="Ensa Bajo" />
+        <div class="portrait-glow"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- IMPACT METRICS -->
+<section id="impact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">The numbers</div>
+      <h2>Measurable impact, repeatedly.</h2>
+      <p>Programs don't get rewarded for effort, they get rewarded for outcomes. Here's what consistent execution looks like.</p>
+    </div>
+    <div class="metrics">
+      <div class="metric reveal"><div class="num"><span data-count="60">60</span><span class="sfx">%</span></div><div class="cap">Reduction in program timelines by aligning teams across three countries at Ericsson</div></div>
+      <div class="metric reveal d1"><div class="num"><span data-count="30">30</span><span class="sfx">%</span></div><div class="cap">Faster issue resolution for OEM customers at Foxconn by giving executives clear visibility</div></div>
+      <div class="metric reveal d2"><div class="num"><span data-count="20">20</span><span class="sfx">+</span></div><div class="cap">Stellantis plants worldwide in a platform rollout I led for the customer</div></div>
+      <div class="metric reveal d3"><div class="num"><span data-count="10">10</span><span class="sfx">yr</span></div><div class="cap">Leading accounts, programs and teams on 4 continents</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Track record</div>
+      <h2>Leading accounts, programs &amp; decisions that matter.</h2>
+      <p>From C-suite automotive accounts to Tier-1 operator programs, a venture I founded and strategy work for PMI and Cisco: setting direction, aligning stakeholders and delivering results.</p>
+    </div>
+    <div class="exp-list">
+
+      <article class="exp reveal">
+        <div class="exp-meta">
+          <div class="yr">Nov 2026</div>
+          <div class="geo"><span>📍 Lausanne · remote</span><span>Cisco Wireless CTO team</span><span>Invited engagement</span></div>
+        </div>
+        <div>
+          <div class="exp-co">Cisco</div>
+          <div class="exp-role">Strategy Consultant · Market-Entry Decision for the Wireless CTO Team (IMD MBA)</div>
+          <ul>
+            <li>Invited by Cisco's <b>Wireless CTO team</b> to advise on a strategic decision: how Cisco should position itself as satellite networks and new regulation open a market next to its core Wi-Fi business.</li>
+            <li>Framed the choice as <b>four strategic options</b> (build, partner, own the management layer, shape the rules) against doing nothing, with where to play first and how each option creates value.</li>
+            <li>Developed a <b>market-entry strategy and business case over 8 weeks of research</b> and presented it to <b>Cisco's wireless leadership</b>.</li>
+          </ul>
+          <div>
+            <span class="tag">Corporate Strategy</span><span class="tag">Market Entry</span><span class="tag">Build / Partner / Buy</span><span class="tag">Regulatory Strategy</span><span class="tag">Executive Readout</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="exp reveal">
+        <div class="exp-meta">
+          <div class="yr">Oct–Dec 2026</div>
+          <div class="geo"><span>📍 Lausanne, Switzerland</span><span>PMI Tech &amp; Procurement</span><span>5-person IMD team</span></div>
+        </div>
+        <div>
+          <div class="exp-co">Philip Morris International (PMI)</div>
+          <div class="exp-role">Consultant · IMD International Consulting Project: AI Strategy for Procurement</div>
+          <ul>
+            <li>Advised PMI's Technology and Procurement leaders on how to <b>turn AI into business value</b> across its global Source-to-Pay transformation, working with them weekly.</li>
+            <li>Benchmarked PMI against <b>10 consumer-goods and industry peers</b> on IMD's AI maturity model, drawing on 10 interviews with practitioners, BCG and IMD experts.</li>
+            <li>Recommended <b>three moves to reach scaled value faster</b>: a controlled pilot of autonomous AI, a financial value for the capacity AI releases, and governance rules agreed before AI acts.</li>
+            <li>Made the recommendations tangible for decision-makers with a <b>working prototype</b>, a deployment proposal and a demo film.</li>
+          </ul>
+          <div>
+            <span class="tag">AI Strategy</span><span class="tag">Transformation</span><span class="tag">Peer Benchmarking</span><span class="tag">Executive Advisory</span><span class="tag">Governance</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="exp reveal">
+        <div class="exp-meta">
+          <div class="yr">2021–2025</div>
+          <div class="geo"><span>📍 Based in France</span><span>US · EU · Africa</span></div>
+        </div>
+        <div>
+          <div class="exp-co">Foxconn</div>
+          <div class="exp-role">Regional Strategic Account Manager — VW &amp; Stellantis (US · EU · Africa)</div>
+          <ul>
+            <li>Owned <b>Volkswagen and Stellantis</b> as strategic regional accounts across the US, EU and Africa, as the senior interface between the OEMs' leadership and Foxconn.</li>
+            <li>Grew the accounts by leading <b>multi-million-dollar RFQs</b> to closure, aligning engineering, delivery and partners behind the customer's priorities.</li>
+            <li>Became the customer's trusted lead on the <b>VW cockpit platform</b> pilot and a rollout across <b>20+ Stellantis plants</b> worldwide, meeting the industry's safety and quality standards.</li>
+            <li>Built trust with <b>Director-level and C-suite</b> stakeholders and <b>cut issue-resolution time by 30%</b> by giving them clear, shared performance metrics.</li>
+          </ul>
+          <div>
+            <span class="tag">Strategic Account Management</span><span class="tag">Automotive OEMs</span><span class="tag">RFQ &amp; Business Growth</span><span class="tag">Stakeholder Management</span><span class="tag">Executive Relationships</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="exp reveal">
+        <div class="exp-meta">
+          <div class="yr">2018–2021</div>
+          <div class="geo"><span>📍 Based in Taiwan</span><span>Germany · Canada</span></div>
+        </div>
+        <div>
+          <div class="exp-co">Ericsson</div>
+          <div class="exp-role">Sr. Technical Project Manager · Customer &amp; Partner Programs</div>
+          <ul>
+            <li>Led multi-million-dollar <b>5G and IoT programs</b> for Tier-1 operators (<b>AT&amp;T, T-Mobile</b>) and chipset partners (<b>Qualcomm, MediaTek</b>), owning the partner relationship.</li>
+            <li>Strengthened those partnerships by meeting every customer certification timeline, and championed a new platform that <b>cut testing effort by about 70%</b>.</li>
+            <li><b>Reduced program timelines by 60%</b> by aligning distributed teams in Taiwan, Germany and Canada around one delivery standard.</li>
+          </ul>
+          <div>
+            <span class="tag">Partner Ecosystem</span><span class="tag">Program Leadership</span><span class="tag">Cross-Border Teams</span><span class="tag">Customer Relationships</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="exp reveal">
+        <div class="exp-meta">
+          <div class="yr">2017–2022</div>
+          <div class="geo"><span>📍 The Gambia</span><span>Emerging markets</span><span>Concurrent venture</span></div>
+        </div>
+        <div>
+          <div class="exp-co">Weklean Smart Solution</div>
+          <div class="exp-role">Founder</div>
+          <ul>
+            <li>Founded and took to market an <b>IoT-based smart waste-management platform</b>, winning the first client accounts and <b>improving their waste-collection efficiency by 30%</b>.</li>
+            <li>Owned <b>go-to-market end to end</b>, customer acquisition, pricing and partnerships, across emerging markets.</li>
+            <li>Built and led the <b>multidisciplinary team</b> (engineering, operations, analytics) behind the product.</li>
+          </ul>
+          <div>
+            <span class="tag">Founder</span><span class="tag">Go-To-Market</span><span class="tag">Customer Acquisition</span><span class="tag">Team Building</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="exp reveal">
+        <div class="exp-meta">
+          <div class="yr">2018–2019</div>
+          <div class="geo"><span>📍 Taiwan</span><span>Concurrent research</span></div>
+        </div>
+        <div>
+          <div class="exp-co">National Yang Ming Chiao Tung University</div>
+          <div class="exp-role">Senior Project Engineer (Research)</div>
+          <ul>
+            <li>Concurrent research in the lab of <b>IEEE Fellow Prof. Jyh-Cheng Chen</b>, who leads the <b>Free5GC</b> project, from which deep-tech venture <a href="https://www.linkedin.com/company/saviah/" target="_blank" rel="noopener" style="color:var(--gold-soft);text-decoration:none;border-bottom:1px solid rgba(201,165,92,.45)">Saviah</a> spun out.</li>
+            <li>Managed <b>industry-partner relationships</b> with Chunghwa Telecom, Intel and WNC, steering collaboration on the Free5GC 5G core.</li>
+            <li>Led a research team that delivered a working <b>5G core component</b>, and mentored graduate engineers.</li>
+          </ul>
+          <div>
+            <span class="tag">Industry Partnerships</span><span class="tag">Team Leadership</span><span class="tag">Research → Spin-off</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="exp reveal">
+        <div class="exp-meta">
+          <div class="yr">2010–2016</div>
+          <div class="geo"><span>📍 The Gambia</span><span>8 countries</span></div>
+        </div>
+        <div>
+          <div class="exp-co">Captain, Gambian Armed Forces</div>
+          <div class="exp-role">Deputy Operational Commander</div>
+          <ul>
+            <li>Built and held trust at the <b>highest levels of government</b>, leading presidential <b>state visits to 8 countries</b> to on-schedule, incident-free outcomes.</li>
+            <li>Managed high-stakes stakeholder relationships across military, government and host-nation leadership, negotiating and coordinating under continuous pressure.</li>
+            <li>Owned <b>100% of the President's overseas security and logistics</b>, commanding <b>5+ teams</b> across security, logistics, protocol and communication.</li>
+          </ul>
+          <div>
+            <span class="tag">Stakeholder Management</span><span class="tag">High-Stakes Negotiation</span><span class="tag">Interagency Coordination</span><span class="tag">Operational Command</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ADVISORY -->
+<section id="advisory" class="adv-band">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Deep-tech advisory · current</div>
+      <h2>Advising three ETH Zurich spin-offs.</h2>
+      <p>Working hands-on with founders on <b>partnership development</b> and <b>rapid product–market fit strategy</b>, turning frontier research into commercial traction.</p>
+    </div>
+    <div class="adv-grid">
+
+      <article class="adv reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/><circle cx="8.5" cy="14" r="1.2"/><circle cx="15.5" cy="14" r="1.2"/></svg></div>
+        <h3>Smart Retail Robotics</h3>
+        <p>Autonomous robotics reshaping in-store retail operations. Advising on channel partnerships and the fastest path to validated product–market fit.</p>
+        <span class="pill">Partnerships · PMF</span>
+      </article>
+
+      <article class="adv reveal d1">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/><path d="M9 11h2l1-2 1 4 1-2h2"/></svg></div>
+        <h3>Smart AI Device for Elderly</h3>
+        <p>AI-powered companion and care device for aging populations. Shaping go-to-market positioning and strategic healthcare partnerships.</p>
+        <span class="pill">Partnerships · PMF</span>
+      </article>
+
+      <article class="adv reveal d2">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><rect x="3" y="11" width="18" height="5" rx="1.5"/><path d="M7 6.5h.01M7 13.5h.01"/><path d="M9 20h6M12 16v4"/></svg></div>
+        <h3>Operating System for AI Servers</h3>
+        <p>Infrastructure-layer OS purpose-built for AI server fleets. Advising on ecosystem partnerships and early-adopter product fit.</p>
+        <span class="pill">Partnerships · PMF</span>
+      </article>
+
+    </div>
+    <div class="adv-note reveal d2">
+      <span class="badge">↳ ETH Zurich</span>
+      <span>Bridging frontier research and the market, exactly where operations meets GTM strategy.</span>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL FOOTPRINT -->
+<section id="global">
+  <div class="wrap globe">
+    <div class="reveal">
+      <div class="eyebrow">Truly international</div>
+      <h2 style="font-size:clamp(30px,4.4vw,48px);margin:18px 0 16px;font-family:'Fraunces',serif;font-weight:600;">Built to operate across borders.</h2>
+      <p style="color:var(--txt-dim);font-size:16.5px;line-height:1.7;max-width:480px;">Dual Gambian–Taiwanese national who has lived, studied and delivered programs across Africa, Asia, Europe and the Americas, fluent in moving between cultures, regulatory environments and time zones.</p>
+      <div class="flag-grid" style="margin-top:30px">
+        <span class="flag"><span class="em">🇨🇭</span> Switzerland</span>
+        <span class="flag"><span class="em">🇫🇷</span> France</span>
+        <span class="flag"><span class="em">🇹🇼</span> Taiwan</span>
+        <span class="flag"><span class="em">🇬🇲</span> The Gambia</span>
+        <span class="flag"><span class="em">🇩🇪</span> Germany</span>
+        <span class="flag"><span class="em">🇨🇦</span> Canada</span>
+        <span class="flag"><span class="em">🇺🇸</span> United States</span>
+        <span class="flag"><span class="em">🇨🇳</span> China</span>
+        <span class="flag"><span class="em">🇮🇳</span> India</span>
+        <span class="flag"><span class="em">🇸🇬</span> Singapore</span>
+        <span class="flag"><span class="em">🇻🇳</span> Vietnam</span>
+        <span class="flag"><span class="em">🇧🇷</span> Brazil</span>
+        <span class="flag"><span class="em">🇲🇦</span> Morocco</span>
+      </div>
+    </div>
+    <div class="foot-stats reveal d1">
+      <div class="foot-stat"><div class="n">4 continents</div><div class="l">Delivered programs across Africa, Asia, Europe &amp; the Americas</div></div>
+      <div class="foot-stat"><div class="n">2 nationalities</div><div class="l">Gambia 🇬🇲 &amp; Taiwan 🇹🇼, a genuinely global lens</div></div>
+      <div class="foot-stat"><div class="n">English · Chinese · French</div><div class="l">Native English, fluent Mandarin, working French</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Education</div>
+      <h2>A strategist's lens, an engineer's depth.</h2>
+      <p>Four degrees across three countries, from physics and electrical engineering to computer science, now topped with a world-class general-management education.</p>
+    </div>
+    <div class="edu-grid">
+      <div class="edu featured reveal">
+        <div class="yr">2026</div>
+        <div><h3>MBA Candidate</h3><div class="inst">IMD Business School</div><div class="ctry">🇨🇭 Lausanne, Switzerland</div></div>
+      </div>
+      <div class="edu reveal d1">
+        <div class="yr">2016</div>
+        <div><h3>MSc, Computer Science</h3><div class="inst">National Chiao Tung University</div><div class="ctry">🇹🇼 Taiwan</div></div>
+      </div>
+      <div class="edu reveal d2">
+        <div class="yr">2012</div>
+        <div><h3>BSc, Electrical Engineering</h3><div class="inst">National Defense University</div><div class="ctry">🇹🇼 Taiwan</div></div>
+      </div>
+      <div class="edu reveal d3">
+        <div class="yr">2008</div>
+        <div><h3>BSc, Physics</h3><div class="inst">University of The Gambia</div><div class="ctry">🇬🇲 The Gambia</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Capabilities</div>
+      <h2>What I bring to the table.</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="reveal">
+        <div class="skill-chips">
+          <span class="chip">Corporate &amp; Business Strategy</span>
+          <span class="chip">Market Entry &amp; Growth</span>
+          <span class="chip">Strategic Account Management</span>
+          <span class="chip">C-Suite &amp; Stakeholder Management</span>
+          <span class="chip">Partnerships &amp; Ecosystems</span>
+          <span class="chip">Go-To-Market &amp; Revenue Growth</span>
+          <span class="chip">AI Strategy &amp; Digital Transformation</span>
+          <span class="chip">Negotiation &amp; Deal Closing</span>
+          <span class="chip">Cross-Border Team Leadership</span>
+          <span class="chip">Program &amp; Portfolio Leadership</span>
+          <span class="chip">Venture Building</span>
+          <span class="chip">Technology Fluency: Semiconductor · Telecom · Cloud · AI</span>
+        </div>
+      </div>
+      <div class="cert-block reveal d1">
+        <div class="cert-cat">
+          <div class="ct">// Languages</div>
+          <div class="lang-row" style="margin-top:6px">
+            <div class="lang"><span class="ln">English</span><span class="lv">Native</span></div>
+            <div class="lang"><span class="ln">中文 Chinese</span><span class="lv">Fluent</span></div>
+            <div class="lang"><span class="ln">Français</span><span class="lv">Working</span></div>
+          </div>
+        </div>
+        <div class="cert-cat">
+          <div class="ct">// Industries &amp; sectors</div>
+          <p>Semiconductor &amp; SoC · Automotive (cockpit / ADAS) · Telecom &amp; 5G · Satellite connectivity · Cloud &amp; AI · IoT · Consumer goods (procurement).</p>
+        </div>
+        <div class="cert-cat">
+          <div class="ct">// Education at a glance</div>
+          <p>MBA (IMD, 2026) · MSc Computer Science · BSc Electrical Engineering · BSc Physics, across Switzerland, Taiwan &amp; The Gambia.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Certifications</div>
+      <h2>Strategy, backed by technical credentials.</h2>
+      <p>Continuous learning in strategy and leadership, with the AI, cloud and telecom fluency to lead technology businesses.</p>
+    </div>
+    <div class="cert-grid">
+      <div class="certcard reveal">
+        <div class="ch"><div class="ci">📈</div><div class="ct">Business &amp; Strategy</div></div>
+        <ul>
+          <li>Understanding Strategic Marketing</li>
+          <li>Operations &amp; Process Management</li>
+          <li>Leadership &amp; communication (Skillsoft)</li>
+        </ul>
+      </div>
+      <div class="certcard reveal d1">
+        <div class="ch"><div class="ci">🤖</div><div class="ct">AI, Cloud &amp; Infrastructure</div></div>
+        <ul>
+          <li>AWS Certified Solutions Architect – Associate</li>
+          <li>AI Infrastructure &amp; Operations Fundamentals, NVIDIA</li>
+          <li>Applying Machine Learning, Coursera</li>
+          <li>AI Product Management, IBM</li>
+        </ul>
+      </div>
+      <div class="certcard reveal d2">
+        <div class="ch"><div class="ci">📡</div><div class="ct">5G &amp; Telecom</div></div>
+        <ul>
+          <li>5G Core Protocols &amp; Procedures, Ericsson</li>
+          <li>5G Core Concepts, Ericsson</li>
+          <li>5G NR / LTE Dual Connectivity, Ericsson</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECOGNITION -->
+<section id="recognition" class="adv-band">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Research &amp; recognition</div>
+      <h2>Published, awarded, and giving back.</h2>
+      <p>Peer-reviewed research at the intersection of AI, sensors and human signals, plus a track record of mentoring the next generation.</p>
+    </div>
+    <div class="rec-grid">
+      <div class="pub-list reveal">
+        <article class="pub award">
+          <div class="yr">2017</div>
+          <div>
+            <h3>Using Nonverbal Information for Conversation Partner Inference</h3>
+            <div class="ven">EAI IoTaaS 2017</div>
+            <span class="award-tag">★ Best Paper Award</span>
+          </div>
+        </article>
+        <article class="pub">
+          <div class="yr">2017</div>
+          <div>
+            <h3>Applying Machine Learning to Head-Gesture Recognition using Wearables</h3>
+            <div class="ven">ICAST 2017</div>
+          </div>
+        </article>
+        <article class="pub">
+          <div class="yr">2017</div>
+          <div>
+            <h3>Analyzing User Emotions via Physiological Signals</h3>
+            <div class="ven">Peer-reviewed publication</div>
+          </div>
+        </article>
+        <article class="pub">
+          <div class="yr">2016</div>
+          <div>
+            <h3>MSc Thesis: Effective Conversation-Partner Inference by Fusing Sound &amp; Text</h3>
+            <div class="ven">National Chiao Tung University · Advised by Prof. Yu-Chee Tseng (IEEE Fellow) · Grade A+</div>
+          </div>
+        </article>
+      </div>
+      <div class="reveal d1">
+        <div class="quote">
+          <div class="mark">"</div>
+          <p>Ensa has a very proactive attitude with clear control over goals and schedule. Excellent professional performance, consistently provides innovative business ideas.</p>
+          <div class="who"><b>Albert Lin</b> · LinkedIn recommendation</div>
+        </div>
+        <div class="community">
+          <b style="color:var(--txt)">Community:</b> Digital Lab course instructor at Ericsson, designed a programming curriculum for underprivileged elementary students in Taiwan.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Hands-on work</div>
+      <h2>The technical grounding.</h2>
+      <p>Projects that keep my strategy work rooted in how the technology actually works.</p>
+    </div>
+    <div class="proj-grid">
+      <div class="proj reveal">
+        <div class="pn">01 · Agentic AI</div>
+        <h3>Source-to-Pay Cockpit</h3>
+        <p>Working prototype of AI agents for procurement on one shared spend base, built for the PMI project.</p>
+        <span class="ptag" style="margin-top:24px">↳ AI agents · S2P · AWS</span>
+      </div>
+      <div class="proj reveal d1">
+        <div class="pn">02 · Platform</div>
+        <h3>Ericsson Network Location Center</h3>
+        <p>Web platform that streamlined test orchestration across the lab.</p>
+        <span class="stat">~70%</span>
+        <span class="ptag">↳ testing effort reduced</span>
+      </div>
+      <div class="proj reveal d2">
+        <div class="pn">03 · Applied ML</div>
+        <h3>Fitness-Band Activity Detection</h3>
+        <p>Machine-learning system classifying human activity from wearable sensor data.</p>
+        <span class="ptag" style="margin-top:24px">↳ ML · wearables · sensors</span>
+      </div>
+      <div class="proj reveal d3">
+        <div class="pn">04 · Deep Learning</div>
+        <h3>Stock-Market Forecasting</h3>
+        <p>LSTM &amp; DNN models for financial time-series prediction.</p>
+        <span class="ptag" style="margin-top:24px">↳ LSTM · DNN · forecasting</span>
+      </div>
+      <div class="proj reveal d4">
+        <div class="pn">05 · NLP</div>
+        <h3>Movie-Title Generation</h3>
+        <p>Sequence-to-sequence deep-learning model generating titles from plot text.</p>
+        <span class="ptag" style="margin-top:24px">↳ Seq2Seq · NLP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="cta">
+  <div class="wrap">
+    <div class="eyebrow reveal" style="justify-content:center">Let's talk</div>
+    <h2 class="reveal d1">Ready to lead strategy, growth and transformation.</h2>
+    <p class="reveal d2">Open to strategy, business-development and leadership roles in technology-driven companies, globally. Let's start a conversation.</p>
+    <div class="cta-row reveal d2">
+      <a href="mailto:ensa.bajo@mba.imd.org" class="btn btn-primary">✉ ensa.bajo@mba.imd.org</a>
+      <a href="https://www.linkedin.com/in/ensa-bajo-6827a3104/" target="_blank" rel="noopener" class="btn btn-ghost">in · LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fl">
+      <a href="mailto:ensa.bajo@mba.imd.org">ensa.bajo@mba.imd.org</a>
+      <a href="https://www.linkedin.com/in/ensa-bajo-6827a3104/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="tel:+41782134878">+41 78 213 4878</a>
+    </div>
+    <div>© <span id="yr"></span> Ensa Bajo · Strategy &amp; Commercial Leadership · Technology, Telecom &amp; AI · Lausanne, Switzerland</div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll state
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+// Mobile menu
+const mb=document.getElementById('menuBtn'),nl=document.getElementById('navlinks');
+mb.addEventListener('click',()=>nl.classList.toggle('open'));
+nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nl.classList.remove('open')));
+// Year
+document.getElementById('yr').textContent=new Date().getFullYear();
+// Reveal on scroll
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// Count-up
+const cu=new IntersectionObserver((es)=>{es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target,target=+el.dataset.count;let cur=0;const step=Math.max(1,target/45);
+  const t=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(t)}el.textContent=Math.floor(cur)},22);
+  cu.unobserve(el);
+})},{threshold:.6});
+// Real values are in the HTML for no-JS / link previews; reset to 0 only when JS will animate them.
+document.querySelectorAll('[data-count]').forEach(el=>{el.textContent='0';cu.observe(el)});
+</script>
+</body>
+</html>
