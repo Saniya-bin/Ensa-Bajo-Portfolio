@@ -280,6 +280,32 @@ footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:v
 footer .fl{display:flex;gap:24px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
 footer .fl a:hover{color:var(--gold)}
 
+/* ---------- LANGUAGE ---------- */
+.lang-switch{display:flex;gap:2px;border:1px solid var(--line-strong);border-radius:100px;padding:3px;margin-left:22px}
+.lang-switch button{background:none;border:0;color:var(--txt-dim);font:500 12px 'JetBrains Mono',monospace;padding:6px 10px;border-radius:100px;cursor:pointer;transition:all .2s}
+.lang-switch button:hover{color:var(--txt)}
+.lang-switch button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+nav{gap:12px}
+.nav-links{margin-left:auto}
+.lang-switch{position:relative}
+.gt-menu{position:absolute;top:calc(100% + 8px);right:0;width:300px;max-height:60vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:2px;
+  background:var(--panel);border:1px solid var(--line-strong);border-radius:14px;padding:8px;box-shadow:0 18px 40px -14px rgba(0,0,0,.7);z-index:60}
+.gt-menu[hidden]{display:none}
+.gt-menu button{text-align:left;font:500 13px 'Inter',sans-serif;border-radius:8px;padding:8px 10px}
+.gt-menu button:hover{background:rgba(255,255,255,.06)}
+.gt-menu::before{content:"Google Translate";grid-column:1/-1;font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--txt-faint);padding:4px 10px 6px}
+/* hide Google's own bar and tooltips */
+body{top:0!important;position:static!important}
+.skiptranslate iframe,iframe.skiptranslate,.goog-te-banner-frame,#goog-gt-tt,.goog-te-balloon-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd,.VIpgJd-yAWNEb-L7lbkb{display:none!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
+@media(max-width:920px){.lang-switch{margin-left:auto}.lang-switch button{padding:6px 8px}}
+@media(max-width:420px){.brand{font-size:0;gap:0}}
+@media(max-width:520px){.gt-menu{width:min(300px,calc(100vw - 40px))}}
+:lang(zh) body{font-family:'Inter','PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif}
+:lang(zh) h1,:lang(zh) h2,:lang(zh) h3,:lang(zh) .serif,:lang(zh) .role,:lang(zh) .exp-co{font-family:'Fraunces','PingFang TC','Noto Sans TC','Microsoft JhengHei',serif}
+:lang(zh) .role{font-style:normal}
+:lang(zh) .eyebrow{letter-spacing:.12em}
+
 /* ---------- REVEAL ---------- */
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .reveal.in{opacity:1;transform:none}
@@ -314,16 +340,17 @@ footer .fl a:hover{color:var(--gold)}
 <body>
 
 <nav id="nav">
-  <a href="#top" class="brand"><span class="dot"></span>Ensa Bajo</a>
+  <a href="#top" class="brand notranslate"><span class="dot"></span>Ensa Bajo</a>
   <div class="nav-links" id="navlinks">
-    <a href="#impact">Impact</a>
-    <a href="#experience">Experience</a>
-    <a href="#advisory">Advisory</a>
-    <a href="#global">Global</a>
-    <a href="#education">Education</a>
-    <a href="#recognition">Research</a>
-    <a href="#contact" class="nav-cta">Get in touch</a>
+    <a data-i18n="k000" href="#impact">Impact</a>
+    <a data-i18n="k001" href="#experience">Experience</a>
+    <a data-i18n="k002" href="#advisory">Advisory</a>
+    <a data-i18n="k003" href="#global">Global</a>
+    <a data-i18n="k004" href="#education">Education</a>
+    <a data-i18n="k005" href="#recognition">Research</a>
+    <a data-i18n="k006" href="#contact" class="nav-cta">Get in touch</a>
   </div>
+  <div class="lang-switch notranslate" translate="no" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="de">DE</button><button type="button" data-lang="zh" lang="zh-Hant">中文</button><button type="button" class="gt-btn" aria-haspopup="true" aria-expanded="false" title="More languages (Google Translate)">🌐</button><div class="gt-menu" hidden></div></div>
   <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
 </nav>
 
@@ -331,15 +358,15 @@ footer .fl a:hover{color:var(--gold)}
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <div class="loc"><span class="pulse"></span> Lausanne, Switzerland · IMD MBA, December 2026 · Open to strategy &amp; leadership roles globally</div>
-      <div class="eyebrow reveal">Strategy · Commercial Leadership · Transformation</div>
-      <h1 class="reveal d1">Ensa <span class="grad">Bajo</span></h1>
-      <p class="role reveal d1">I set direction where technology meets the market, and lead the people and partners who deliver it.</p>
-      <p class="lede reveal d2">Strategic account leader with ten years of experience. At Foxconn I owned accounts for <b>two of the world's largest automotive OEMs</b>, led <b>multimillion-dollar RFQs to design win</b>, directed delivery across <b>20+ plants</b> and led <b>24 direct reports</b>, reporting to the SVP. At IMD I advised a <b>global networking company</b> on market entry for satellite over Wi-Fi and a <b>global consumer-goods company</b> on AI in procurement. Native English, fluent Mandarin, with an engineer's grounding.</p>
+      <div data-i18n="k007" class="loc"><span class="pulse"></span> Lausanne, Switzerland · IMD MBA, December 2026 · Open to strategy &amp; leadership roles globally</div>
+      <div data-i18n="k008" class="eyebrow reveal">Strategy · Commercial Leadership · Transformation</div>
+      <h1 class="reveal d1 notranslate">Ensa <span class="grad">Bajo</span></h1>
+      <p data-i18n="k009" class="role reveal d1">I set direction where technology meets the market, and lead the people and partners who deliver it.</p>
+      <p data-i18n="k010" class="lede reveal d2">Strategic account leader with ten years of experience. At Foxconn I owned accounts for <b>two of the world's largest automotive OEMs</b>, led <b>multimillion-dollar RFQs to design win</b>, directed delivery across <b>20+ plants</b> and led <b>24 direct reports</b>, reporting to the SVP. At IMD I advised a <b>global networking company</b> on market entry for satellite over Wi-Fi and a <b>global consumer-goods company</b> on AI in procurement. Native English, fluent Mandarin, with an engineer's grounding.</p>
       <div class="hero-cta reveal d3">
-        <a href="#contact" class="btn btn-primary">Let's connect →</a>
-        <a href="#experience" class="btn btn-ghost">View track record</a>
-        <a href="Ensa-Bajo-CV.pdf" download class="btn btn-ghost">↓ Download CV</a>
+        <a data-i18n="k011" href="#contact" class="btn btn-primary">Let's connect →</a>
+        <a data-i18n="k012" href="#experience" class="btn btn-ghost">View track record</a>
+        <a data-i18n="k013" href="Ensa-Bajo-CV.pdf" download class="btn btn-ghost">↓ Download CV</a>
       </div>
     </div>
     <div class="hero-portrait reveal d2">
@@ -355,15 +382,15 @@ footer .fl a:hover{color:var(--gold)}
 <section id="impact">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="eyebrow">The numbers</div>
-      <h2>Measurable impact, repeatedly.</h2>
-      <p>Programs don't get rewarded for effort, they get rewarded for outcomes. Here's what consistent execution looks like.</p>
+      <div data-i18n="k014" class="eyebrow">The numbers</div>
+      <h2 data-i18n="k015">Measurable impact, repeatedly.</h2>
+      <p data-i18n="k016">Programs don't get rewarded for effort, they get rewarded for outcomes. Here's what consistent execution looks like.</p>
     </div>
     <div class="metrics">
-      <div class="metric reveal"><div class="num"><span data-count="3">3</span><span class="sfx">M</span></div><div class="cap">Telematics units delivered for a global automotive OEM at Foxconn</div></div>
-      <div class="metric reveal d1"><div class="num"><span data-count="20">20</span><span class="sfx">+</span></div><div class="cap">Manufacturing plants in a delivery I directed across regions</div></div>
-      <div class="metric reveal d2"><div class="num"><span data-count="24">24</span></div><div class="cap">Direct reports: resident engineers in OEM plants and FAEs in Taiwan</div></div>
-      <div class="metric reveal d3"><div class="num"><span data-count="30">30</span><span class="sfx">%</span></div><div class="cap">Less schedule slippage after I introduced PI planning and shared milestone governance</div></div>
+      <div class="metric reveal"><div class="num"><span data-count="3">3</span><span class="sfx">M</span></div><div data-i18n="k017" class="cap">Telematics units delivered for a global automotive OEM at Foxconn</div></div>
+      <div class="metric reveal d1"><div class="num"><span data-count="20">20</span><span class="sfx">+</span></div><div data-i18n="k018" class="cap">Manufacturing plants in a delivery I directed across regions</div></div>
+      <div class="metric reveal d2"><div class="num"><span data-count="24">24</span></div><div data-i18n="k019" class="cap">Direct reports: resident engineers in OEM plants and FAEs in Taiwan</div></div>
+      <div class="metric reveal d3"><div class="num"><span data-count="30">30</span><span class="sfx">%</span></div><div data-i18n="k020" class="cap">Less schedule slippage after I introduced PI planning and shared milestone governance</div></div>
     </div>
   </div>
 </section>
@@ -372,144 +399,144 @@ footer .fl a:hover{color:var(--gold)}
 <section id="experience">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="eyebrow">Track record</div>
-      <h2>Leading accounts, programs &amp; decisions that matter.</h2>
-      <p>From global automotive OEM accounts to 5G programs with top-tier operators, a venture I founded and strategy work for global networking and consumer-goods companies: setting direction, aligning stakeholders and delivering results.</p>
+      <div data-i18n="k021" class="eyebrow">Track record</div>
+      <h2 data-i18n="k022">Leading accounts, programs &amp; decisions that matter.</h2>
+      <p data-i18n="k023">From global automotive OEM accounts to 5G programs with top-tier operators, a venture I founded and strategy work for global networking and consumer-goods companies: setting direction, aligning stakeholders and delivering results.</p>
     </div>
     <div class="exp-list">
 
       <article class="exp reveal">
         <div class="exp-meta">
-          <div class="yr">Sep–Oct 2026</div>
-          <div class="geo"><span>📍 Lausanne · remote</span><span>Wireless CTO team</span><span>Invited engagement</span></div>
+          <div data-i18n="k024" class="yr">Sep–Oct 2026</div>
+          <div class="geo"><span data-i18n="k025">📍 Lausanne · remote</span><span data-i18n="k026">Wireless CTO team</span><span data-i18n="k027">Invited engagement</span></div>
         </div>
         <div>
-          <div class="exp-co">Confidential Client · Global Networking</div>
-          <div class="exp-role">Strategy Consultant · Market-Entry Decision for the Wireless CTO Team (IMD MBA)</div>
+          <div data-i18n="k028" class="exp-co">Confidential Client · Global Networking</div>
+          <div data-i18n="k029" class="exp-role">Strategy Consultant · Market-Entry Decision for the Wireless CTO Team (IMD MBA)</div>
           <ul>
-            <li>Strategic consulting for the client's <b>Wireless CTO team</b> on <b>market entry for satellite over Wi-Fi</b>: how the client should position itself as satellite networks and new regulation open a market next to its core Wi-Fi business.</li>
-            <li>Framed the choice as <b>four strategic options</b> (build, partner, own the management layer, shape the rules) against doing nothing, with where to play first and how each option creates value.</li>
-            <li>Developed a <b>market-entry strategy and business case over 8 weeks of research</b> and presented it to the client's <b>wireless leadership</b>.</li>
+            <li data-i18n="k030">Strategic consulting for the client's <b>Wireless CTO team</b> on <b>market entry for satellite over Wi-Fi</b>: how the client should position itself as satellite networks and new regulation open a market next to its core Wi-Fi business.</li>
+            <li data-i18n="k031">Framed the choice as <b>four strategic options</b> (build, partner, own the management layer, shape the rules) against doing nothing, with where to play first and how each option creates value.</li>
+            <li data-i18n="k032">Developed a <b>market-entry strategy and business case over 8 weeks of research</b> and presented it to the client's <b>wireless leadership</b>.</li>
           </ul>
           <div>
-            <span class="tag">Corporate Strategy</span><span class="tag">Market Entry</span><span class="tag">Build / Partner / Buy</span><span class="tag">Regulatory Strategy</span><span class="tag">Executive Readout</span>
+            <span data-i18n="k033" class="tag">Corporate Strategy</span><span data-i18n="k034" class="tag">Market Entry</span><span data-i18n="k035" class="tag">Build / Partner / Buy</span><span data-i18n="k036" class="tag">Regulatory Strategy</span><span data-i18n="k037" class="tag">Executive Readout</span>
           </div>
         </div>
       </article>
 
       <article class="exp reveal">
         <div class="exp-meta">
-          <div class="yr">Jul–Sep 2026</div>
-          <div class="geo"><span>📍 Lausanne, Switzerland</span><span>Technology &amp; Procurement</span><span>5-person IMD team</span></div>
+          <div data-i18n="k038" class="yr">Jul–Sep 2026</div>
+          <div class="geo"><span data-i18n="k039">📍 Lausanne, Switzerland</span><span data-i18n="k040">Technology &amp; Procurement</span><span data-i18n="k041">5-person IMD team</span></div>
         </div>
         <div>
-          <div class="exp-co">Confidential Client · Global Consumer Goods</div>
-          <div class="exp-role">Consultant · IMD International Consulting Project: AI Strategy for Procurement</div>
+          <div data-i18n="k042" class="exp-co">Confidential Client · Global Consumer Goods</div>
+          <div data-i18n="k043" class="exp-role">Consultant · IMD International Consulting Project: AI Strategy for Procurement</div>
           <ul>
-            <li>Advised the client's Technology and Procurement leaders on how to <b>turn AI into business value</b> across its global Source-to-Pay transformation, working with them weekly.</li>
-            <li>Benchmarked the client against <b>10 consumer-goods and industry peers</b> on IMD's AI maturity model, drawing on 10 interviews with practitioners, BCG and IMD experts.</li>
-            <li>Recommended <b>three moves to reach scaled value faster</b>: a controlled pilot of autonomous AI, a financial value for the capacity AI releases, and governance rules agreed before AI acts.</li>
-            <li>Made the recommendations tangible for decision-makers with a <b>working prototype</b>, a deployment proposal and a demo film.</li>
+            <li data-i18n="k044">Advised the client's Technology and Procurement leaders on how to <b>turn AI into business value</b> across its global Source-to-Pay transformation, working with them weekly.</li>
+            <li data-i18n="k045">Benchmarked the client against <b>10 consumer-goods and industry peers</b> on IMD's AI maturity model, drawing on 10 interviews with practitioners, BCG and IMD experts.</li>
+            <li data-i18n="k046">Recommended <b>three moves to reach scaled value faster</b>: a controlled pilot of autonomous AI, a financial value for the capacity AI releases, and governance rules agreed before AI acts.</li>
+            <li data-i18n="k047">Made the recommendations tangible for decision-makers with a <b>working prototype</b>, a deployment proposal and a demo film.</li>
           </ul>
           <div>
-            <span class="tag">AI Strategy</span><span class="tag">Transformation</span><span class="tag">Peer Benchmarking</span><span class="tag">Executive Advisory</span><span class="tag">Governance</span>
+            <span data-i18n="k048" class="tag">AI Strategy</span><span data-i18n="k049" class="tag">Transformation</span><span data-i18n="k050" class="tag">Peer Benchmarking</span><span data-i18n="k051" class="tag">Executive Advisory</span><span data-i18n="k052" class="tag">Governance</span>
           </div>
         </div>
       </article>
 
       <article class="exp reveal">
         <div class="exp-meta">
-          <div class="yr">2021–2026</div>
-          <div class="geo"><span>📍 Taiwan &amp; France</span><span>Global OEM accounts</span></div>
+          <div data-i18n="k053" class="yr">2021–2026</div>
+          <div class="geo"><span data-i18n="k054">📍 Taiwan &amp; France</span><span data-i18n="k055">Global OEM accounts</span></div>
         </div>
         <div>
-          <div class="exp-co">Foxconn</div>
-          <div class="exp-role">Regional Strategic Account Manager · Reporting to the SVP, Business Group Head</div>
+          <div data-i18n="k056" class="exp-co">Foxconn</div>
+          <div data-i18n="k057" class="exp-role">Regional Strategic Account Manager · Reporting to the SVP, Business Group Head</div>
           <ul>
-            <li>Owned strategic accounts for <b>two of the world's largest automotive OEMs</b>, as the primary commercial and technical interface.</li>
-            <li>Led <b>multimillion-dollar RFQs</b> from technical feasibility to <b>design win</b>, aligning customer requirements, engineering delivery and partner readiness.</li>
-            <li>Directed delivery of <b>3 million telematics units</b> across <b>more than 20 plants</b>, coordinating product and engineering teams across regions on quality, compliance and releases.</li>
-            <li>Led <b>24 direct reports</b>: 20 resident engineers in OEM manufacturing plants and 4 field application engineers in Taiwan.</li>
-            <li>Introduced PI planning and shared milestone governance, <b>reducing schedule slippage by 30%</b> and speeding issue resolution across customer and internal teams.</li>
-            <li>Led a cockpit domain controller pilot for a global OEM through the industry's safety and quality requirements.</li>
+            <li data-i18n="k058">Owned strategic accounts for <b>two of the world's largest automotive OEMs</b>, as the primary commercial and technical interface.</li>
+            <li data-i18n="k059">Led <b>multimillion-dollar RFQs</b> from technical feasibility to <b>design win</b>, aligning customer requirements, engineering delivery and partner readiness.</li>
+            <li data-i18n="k060">Directed delivery of <b>3 million telematics units</b> across <b>more than 20 plants</b>, coordinating product and engineering teams across regions on quality, compliance and releases.</li>
+            <li data-i18n="k061">Led <b>24 direct reports</b>: 20 resident engineers in OEM manufacturing plants and 4 field application engineers in Taiwan.</li>
+            <li data-i18n="k062">Introduced PI planning and shared milestone governance, <b>reducing schedule slippage by 30%</b> and speeding issue resolution across customer and internal teams.</li>
+            <li data-i18n="k063">Led a cockpit domain controller pilot for a global OEM through the industry's safety and quality requirements.</li>
           </ul>
           <div>
-            <span class="tag">Strategic Account Management</span><span class="tag">Design Wins</span><span class="tag">Global Delivery</span><span class="tag">People Leadership</span><span class="tag">Program Governance</span>
+            <span data-i18n="k064" class="tag">Strategic Account Management</span><span data-i18n="k065" class="tag">Design Wins</span><span data-i18n="k066" class="tag">Global Delivery</span><span data-i18n="k067" class="tag">People Leadership</span><span data-i18n="k068" class="tag">Program Governance</span>
           </div>
         </div>
       </article>
 
       <article class="exp reveal">
         <div class="exp-meta">
-          <div class="yr">2019–2021</div>
-          <div class="geo"><span>📍 Taiwan &amp; Germany</span><span>US operators &amp; partners</span></div>
+          <div data-i18n="k069" class="yr">2019–2021</div>
+          <div class="geo"><span data-i18n="k070">📍 Taiwan &amp; Germany</span><span data-i18n="k071">US operators &amp; partners</span></div>
         </div>
         <div>
-          <div class="exp-co">Ericsson</div>
-          <div class="exp-role">Senior Technical Project Manager</div>
+          <div data-i18n="k072" class="exp-co">Ericsson</div>
+          <div data-i18n="k073" class="exp-role">Senior Technical Project Manager</div>
           <ul>
-            <li>Led <b>5G, LTE and IoT interoperability programs</b> with leading semiconductor companies and top-tier US telecom operators, coordinating partners and certification timelines.</li>
-            <li>Established a <b>Network Location Center</b> that improved verification efficiency by <b>60%</b>, awarded <b>Bronze in Ericsson's internal venture awards</b>.</li>
-            <li>Introduced common issue tracking across Taiwan, Germany and Canada, <b>shortening debug cycles by 25%</b>.</li>
+            <li data-i18n="k074">Led <b>5G, LTE and IoT interoperability programs</b> with leading semiconductor companies and top-tier US telecom operators, coordinating partners and certification timelines.</li>
+            <li data-i18n="k075">Established a <b>Network Location Center</b> that improved verification efficiency by <b>60%</b>, awarded <b>Bronze in Ericsson's internal venture awards</b>.</li>
+            <li data-i18n="k076">Introduced common issue tracking across Taiwan, Germany and Canada, <b>shortening debug cycles by 25%</b>.</li>
           </ul>
           <div>
-            <span class="tag">Partner Ecosystem</span><span class="tag">Program Leadership</span><span class="tag">Cross-Border Teams</span><span class="tag">Internal Venture</span>
+            <span data-i18n="k077" class="tag">Partner Ecosystem</span><span data-i18n="k078" class="tag">Program Leadership</span><span data-i18n="k079" class="tag">Cross-Border Teams</span><span data-i18n="k080" class="tag">Internal Venture</span>
           </div>
         </div>
       </article>
 
       <article class="exp reveal">
         <div class="exp-meta">
-          <div class="yr">2017–2022</div>
-          <div class="geo"><span>📍 The Gambia</span><span>Emerging markets</span><span>Concurrent venture</span></div>
+          <div data-i18n="k081" class="yr">2017–2022</div>
+          <div class="geo"><span data-i18n="k082">📍 The Gambia</span><span data-i18n="k083">Emerging markets</span><span data-i18n="k084">Concurrent venture</span></div>
         </div>
         <div>
-          <div class="exp-co">Saniya</div>
-          <div class="exp-role">Founder</div>
+          <div data-i18n="k085" class="exp-co">Saniya</div>
+          <div data-i18n="k086" class="exp-role">Founder</div>
           <ul>
-            <li>Founded and took to market an <b>IoT-based smart waste-management platform</b>, winning the first client accounts and <b>improving their waste-collection efficiency by 30%</b>.</li>
-            <li>Owned <b>go-to-market end to end</b>, customer acquisition, pricing and partnerships, across emerging markets.</li>
-            <li>Built and led the <b>multidisciplinary team</b> (engineering, operations, analytics) behind the product.</li>
+            <li data-i18n="k087">Founded and took to market an <b>IoT-based smart waste-management platform</b>, winning the first client accounts and <b>improving their waste-collection efficiency by 30%</b>.</li>
+            <li data-i18n="k088">Owned <b>go-to-market end to end</b>, customer acquisition, pricing and partnerships, across emerging markets.</li>
+            <li data-i18n="k089">Built and led the <b>multidisciplinary team</b> (engineering, operations, analytics) behind the product.</li>
           </ul>
           <div>
-            <span class="tag">Founder</span><span class="tag">Go-To-Market</span><span class="tag">Customer Acquisition</span><span class="tag">Team Building</span>
+            <span data-i18n="k090" class="tag">Founder</span><span data-i18n="k091" class="tag">Go-To-Market</span><span data-i18n="k092" class="tag">Customer Acquisition</span><span data-i18n="k093" class="tag">Team Building</span>
           </div>
         </div>
       </article>
 
       <article class="exp reveal">
         <div class="exp-meta">
-          <div class="yr">2017–2019</div>
-          <div class="geo"><span>📍 Hsinchu, Taiwan</span></div>
+          <div data-i18n="k094" class="yr">2017–2019</div>
+          <div class="geo"><span data-i18n="k095">📍 Hsinchu, Taiwan</span></div>
         </div>
         <div>
-          <div class="exp-co">National Chiao Tung University</div>
-          <div class="exp-role">Senior Engineer</div>
+          <div data-i18n="k096" class="exp-co">National Chiao Tung University</div>
+          <div data-i18n="k097" class="exp-role">Senior Engineer</div>
           <ul>
-            <li>Worked on <b>free5GC</b>, an open-source 5G core network, building operations, administration and management features to improve network efficiency.</li>
-            <li>Contributed to network slicing aligned with 3GPP Release 15 and to telecommunications research.</li>
+            <li data-i18n="k098">Worked on <b>free5GC</b>, an open-source 5G core network, building operations, administration and management features to improve network efficiency.</li>
+            <li data-i18n="k099">Contributed to network slicing aligned with 3GPP Release 15 and to telecommunications research.</li>
           </ul>
           <div>
-            <span class="tag">5G Core</span><span class="tag">Open Source</span><span class="tag">Research</span>
+            <span data-i18n="k100" class="tag">5G Core</span><span data-i18n="k101" class="tag">Open Source</span><span data-i18n="k102" class="tag">Research</span>
           </div>
         </div>
       </article>
 
       <article class="exp reveal">
         <div class="exp-meta">
-          <div class="yr">2010–2016</div>
-          <div class="geo"><span>📍 The Gambia</span><span>8 countries</span></div>
+          <div data-i18n="k103" class="yr">2010–2016</div>
+          <div class="geo"><span>📍 The Gambia</span><span data-i18n="k104">8 countries</span></div>
         </div>
         <div>
-          <div class="exp-co">Gambian Armed Forces</div>
-          <div class="exp-role">Captain and Deputy Operational Commander</div>
+          <div data-i18n="k105" class="exp-co">Gambian Armed Forces</div>
+          <div data-i18n="k106" class="exp-role">Captain and Deputy Operational Commander</div>
           <ul>
-            <li>Built and held trust at the <b>highest levels of government</b>, leading presidential <b>state visits to 8 countries</b> to on-schedule, incident-free outcomes.</li>
-            <li>Managed high-stakes stakeholder relationships across military, government and host-nation leadership, negotiating and coordinating under continuous pressure.</li>
-            <li>Directed overseas presidential security and logistics, coordinating <b>more than five teams</b> and <b>more than ten interagency partners</b> and host-nation counterparts.</li>
+            <li data-i18n="k107">Built and held trust at the <b>highest levels of government</b>, leading presidential <b>state visits to 8 countries</b> to on-schedule, incident-free outcomes.</li>
+            <li data-i18n="k108">Managed high-stakes stakeholder relationships across military, government and host-nation leadership, negotiating and coordinating under continuous pressure.</li>
+            <li data-i18n="k109">Directed overseas presidential security and logistics, coordinating <b>more than five teams</b> and <b>more than ten interagency partners</b> and host-nation counterparts.</li>
           </ul>
           <div>
-            <span class="tag">Stakeholder Management</span><span class="tag">High-Stakes Negotiation</span><span class="tag">Interagency Coordination</span><span class="tag">Operational Command</span>
+            <span data-i18n="k110" class="tag">Stakeholder Management</span><span data-i18n="k111" class="tag">High-Stakes Negotiation</span><span data-i18n="k112" class="tag">Interagency Coordination</span><span data-i18n="k113" class="tag">Operational Command</span>
           </div>
         </div>
       </article>
@@ -522,37 +549,37 @@ footer .fl a:hover{color:var(--gold)}
 <section id="advisory" class="adv-band">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="eyebrow">Deep-tech advisory · current</div>
-      <h2>Advising three ETH Zurich spin-offs.</h2>
-      <p>Working hands-on with founders on <b>partnership development</b> and <b>rapid product–market fit strategy</b>, turning frontier research into commercial traction.</p>
+      <div data-i18n="k114" class="eyebrow">Deep-tech advisory · current</div>
+      <h2 data-i18n="k115">Advising three ETH Zurich spin-offs.</h2>
+      <p data-i18n="k116">Working hands-on with founders on <b>partnership development</b> and <b>rapid product–market fit strategy</b>, turning frontier research into commercial traction.</p>
     </div>
     <div class="adv-grid">
 
       <article class="adv reveal">
         <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/><circle cx="8.5" cy="14" r="1.2"/><circle cx="15.5" cy="14" r="1.2"/></svg></div>
-        <h3>Smart Retail Robotics</h3>
-        <p>Autonomous robotics reshaping in-store retail operations. Advising on channel partnerships and the fastest path to validated product–market fit.</p>
-        <span class="pill">Partnerships · PMF</span>
+        <h3 data-i18n="k117">Smart Retail Robotics</h3>
+        <p data-i18n="k118">Autonomous robotics reshaping in-store retail operations. Advising on channel partnerships and the fastest path to validated product–market fit.</p>
+        <span data-i18n="k119" class="pill">Partnerships · PMF</span>
       </article>
 
       <article class="adv reveal d1">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/><path d="M9 11h2l1-2 1 4 1-2h2"/></svg></div>
-        <h3>Smart AI Device for Elderly</h3>
-        <p>AI-powered companion and care device for aging populations. Shaping go-to-market positioning and strategic healthcare partnerships.</p>
+        <h3 data-i18n="k120">Smart AI Device for Elderly</h3>
+        <p data-i18n="k121">AI-powered companion and care device for aging populations. Shaping go-to-market positioning and strategic healthcare partnerships.</p>
         <span class="pill">Partnerships · PMF</span>
       </article>
 
       <article class="adv reveal d2">
         <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><rect x="3" y="11" width="18" height="5" rx="1.5"/><path d="M7 6.5h.01M7 13.5h.01"/><path d="M9 20h6M12 16v4"/></svg></div>
-        <h3>Operating System for AI Servers</h3>
-        <p>Infrastructure-layer OS purpose-built for AI server fleets. Advising on ecosystem partnerships and early-adopter product fit.</p>
+        <h3 data-i18n="k122">Operating System for AI Servers</h3>
+        <p data-i18n="k123">Infrastructure-layer OS purpose-built for AI server fleets. Advising on ecosystem partnerships and early-adopter product fit.</p>
         <span class="pill">Partnerships · PMF</span>
       </article>
 
     </div>
     <div class="adv-note reveal d2">
-      <span class="badge">↳ ETH Zurich</span>
-      <span>Bridging frontier research and the market, exactly where operations meets GTM strategy.</span>
+      <span data-i18n="k124" class="badge">↳ ETH Zurich</span>
+      <span data-i18n="k125">Bridging frontier research and the market, exactly where operations meets GTM strategy.</span>
     </div>
   </div>
 </section>
@@ -561,29 +588,30 @@ footer .fl a:hover{color:var(--gold)}
 <section id="global">
   <div class="wrap globe">
     <div class="reveal">
-      <div class="eyebrow">Truly international</div>
-      <h2 style="font-size:clamp(30px,4.4vw,48px);margin:18px 0 16px;font-family:'Fraunces',serif;font-weight:600;">Built to operate across borders.</h2>
-      <p style="color:var(--txt-dim);font-size:16.5px;line-height:1.7;max-width:480px;">Dual Gambian–Taiwanese national who has lived, studied and delivered programs across Africa, Asia, Europe and North America, fluent in moving between cultures, regulatory environments and time zones.</p>
+      <div data-i18n="k126" class="eyebrow">Truly international</div>
+      <h2 data-i18n="k127" style="font-size:clamp(30px,4.4vw,48px);margin:18px 0 16px;font-family:'Fraunces',serif;font-weight:600;">Built to operate across borders.</h2>
+      <p data-i18n="k128" style="color:var(--txt-dim);font-size:16.5px;line-height:1.7;max-width:480px;">Dual Gambian–Taiwanese national who has lived, studied and delivered programs across Africa, Asia, Europe and North America, fluent in moving between cultures, regulatory environments and time zones.</p>
       <div class="flag-grid" style="margin-top:30px">
-        <span class="flag"><span class="em">🇨🇭</span> Switzerland</span>
-        <span class="flag"><span class="em">🇫🇷</span> France</span>
-        <span class="flag"><span class="em">🇹🇼</span> Taiwan</span>
-        <span class="flag"><span class="em">🇬🇲</span> The Gambia</span>
-        <span class="flag"><span class="em">🇩🇪</span> Germany</span>
-        <span class="flag"><span class="em">🇨🇦</span> Canada</span>
-        <span class="flag"><span class="em">🇺🇸</span> United States</span>
-        <span class="flag"><span class="em">🇨🇳</span> China</span>
-        <span class="flag"><span class="em">🇮🇳</span> India</span>
-        <span class="flag"><span class="em">🇸🇬</span> Singapore</span>
-        <span class="flag"><span class="em">🇻🇳</span> Vietnam</span>
-        <span class="flag"><span class="em">🇧🇷</span> Brazil</span>
-        <span class="flag"><span class="em">🇲🇦</span> Morocco</span>
+        <span data-i18n="k129" class="flag"><span class="em">🇨🇭</span> Switzerland</span>
+        <span data-i18n="k130" class="flag"><span class="em">🇫🇷</span> France</span>
+        <span data-i18n="k231" class="flag"><span class="em">🇪🇸</span> Spain</span>
+        <span data-i18n="k131" class="flag"><span class="em">🇹🇼</span> Taiwan</span>
+        <span data-i18n="k132" class="flag"><span class="em">🇬🇲</span> The Gambia</span>
+        <span data-i18n="k133" class="flag"><span class="em">🇩🇪</span> Germany</span>
+        <span data-i18n="k134" class="flag"><span class="em">🇨🇦</span> Canada</span>
+        <span data-i18n="k135" class="flag"><span class="em">🇺🇸</span> United States</span>
+        <span data-i18n="k136" class="flag"><span class="em">🇨🇳</span> China</span>
+        <span data-i18n="k137" class="flag"><span class="em">🇮🇳</span> India</span>
+        <span data-i18n="k138" class="flag"><span class="em">🇸🇬</span> Singapore</span>
+        <span data-i18n="k139" class="flag"><span class="em">🇻🇳</span> Vietnam</span>
+        <span data-i18n="k140" class="flag"><span class="em">🇧🇷</span> Brazil</span>
+        <span data-i18n="k141" class="flag"><span class="em">🇲🇦</span> Morocco</span>
       </div>
     </div>
     <div class="foot-stats reveal d1">
-      <div class="foot-stat"><div class="n">4 continents</div><div class="l">Delivered programs across Africa, Asia, Europe &amp; North America</div></div>
-      <div class="foot-stat"><div class="n">2 nationalities</div><div class="l">Gambia 🇬🇲 &amp; Taiwan 🇹🇼, a genuinely global lens</div></div>
-      <div class="foot-stat"><div class="n">English · Chinese · French</div><div class="l">Native English, fluent Mandarin, basic French</div></div>
+      <div class="foot-stat"><div data-i18n="k142" class="n">4 continents</div><div data-i18n="k143" class="l">Delivered programs across Africa, Asia, Europe &amp; North America</div></div>
+      <div class="foot-stat"><div data-i18n="k144" class="n">2 nationalities</div><div data-i18n="k145" class="l">Gambia 🇬🇲 &amp; Taiwan 🇹🇼, a genuinely global lens</div></div>
+      <div class="foot-stat"><div data-i18n="k146" class="n">English · Chinese · French</div><div data-i18n="k147" class="l">Native English, fluent Mandarin, basic French</div></div>
     </div>
   </div>
 </section>
@@ -592,26 +620,26 @@ footer .fl a:hover{color:var(--gold)}
 <section id="education">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="eyebrow">Education</div>
-      <h2>A strategist's lens, an engineer's depth.</h2>
-      <p>Four degrees across three countries, from physics and electrical engineering to computer science, now topped with a world-class general-management education.</p>
+      <div data-i18n="k148" class="eyebrow">Education</div>
+      <h2 data-i18n="k149">A strategist's lens, an engineer's depth.</h2>
+      <p data-i18n="k150">Four degrees across three countries, from physics and electrical engineering to computer science, now topped with a world-class general-management education.</p>
     </div>
     <div class="edu-grid">
       <div class="edu featured reveal">
         <div class="yr">2026</div>
-        <div><h3>MBA, graduating December 2026</h3><div class="inst">IMD Business School</div><div class="ctry">🇨🇭 Lausanne, Switzerland</div></div>
+        <div><h3 data-i18n="k151">MBA, graduating December 2026</h3><div data-i18n="k152" class="inst">IMD Business School</div><div data-i18n="k153" class="ctry">🇨🇭 Lausanne, Switzerland</div></div>
       </div>
       <div class="edu reveal d1">
         <div class="yr">2016</div>
-        <div><h3>MSc, Computer Science</h3><div class="inst">National Chiao Tung University</div><div class="ctry">🇹🇼 Taiwan</div></div>
+        <div><h3 data-i18n="k154">MSc, Computer Science</h3><div data-i18n="k155" class="inst">National Chiao Tung University</div><div data-i18n="k156" class="ctry">🇹🇼 Taiwan</div></div>
       </div>
       <div class="edu reveal d2">
         <div class="yr">2012</div>
-        <div><h3>BSc, Electrical Engineering</h3><div class="inst">National Defense University</div><div class="ctry">🇹🇼 Taiwan</div></div>
+        <div><h3 data-i18n="k157">BSc, Electrical Engineering</h3><div data-i18n="k158" class="inst">National Defense University</div><div class="ctry">🇹🇼 Taiwan</div></div>
       </div>
       <div class="edu reveal d3">
         <div class="yr">2008</div>
-        <div><h3>BSc, Physics</h3><div class="inst">University of The Gambia</div><div class="ctry">🇬🇲 The Gambia</div></div>
+        <div><h3 data-i18n="k159">BSc, Physics</h3><div data-i18n="k160" class="inst">University of The Gambia</div><div data-i18n="k161" class="ctry">🇬🇲 The Gambia</div></div>
       </div>
     </div>
   </div>
@@ -621,42 +649,42 @@ footer .fl a:hover{color:var(--gold)}
 <section id="skills">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="eyebrow">Capabilities</div>
-      <h2>What I bring to the table.</h2>
+      <div data-i18n="k162" class="eyebrow">Capabilities</div>
+      <h2 data-i18n="k163">What I bring to the table.</h2>
     </div>
     <div class="skills-grid">
       <div class="reveal">
         <div class="skill-chips">
-          <span class="chip">Corporate &amp; Business Strategy</span>
-          <span class="chip">Market Entry &amp; Growth</span>
-          <span class="chip">Strategic Account Management</span>
-          <span class="chip">C-Suite &amp; Stakeholder Management</span>
-          <span class="chip">Partnerships &amp; Ecosystems</span>
-          <span class="chip">Go-To-Market &amp; Revenue Growth</span>
-          <span class="chip">AI Strategy &amp; Digital Transformation</span>
-          <span class="chip">Negotiation &amp; Deal Closing</span>
-          <span class="chip">Cross-Border Team Leadership</span>
-          <span class="chip">Program &amp; Portfolio Leadership</span>
-          <span class="chip">Venture Building</span>
-          <span class="chip">Technology Fluency: Semiconductor · Telecom · Cloud · AI</span>
+          <span data-i18n="k164" class="chip">Corporate &amp; Business Strategy</span>
+          <span data-i18n="k165" class="chip">Market Entry &amp; Growth</span>
+          <span data-i18n="k166" class="chip">Strategic Account Management</span>
+          <span data-i18n="k167" class="chip">C-Suite &amp; Stakeholder Management</span>
+          <span data-i18n="k168" class="chip">Partnerships &amp; Ecosystems</span>
+          <span data-i18n="k169" class="chip">Go-To-Market &amp; Revenue Growth</span>
+          <span data-i18n="k170" class="chip">AI Strategy &amp; Digital Transformation</span>
+          <span data-i18n="k171" class="chip">Negotiation &amp; Deal Closing</span>
+          <span data-i18n="k172" class="chip">Cross-Border Team Leadership</span>
+          <span data-i18n="k173" class="chip">Program &amp; Portfolio Leadership</span>
+          <span data-i18n="k174" class="chip">Venture Building</span>
+          <span data-i18n="k175" class="chip">Technology Fluency: Semiconductor · Telecom · Cloud · AI</span>
         </div>
       </div>
       <div class="cert-block reveal d1">
         <div class="cert-cat">
-          <div class="ct">// Languages</div>
+          <div data-i18n="k176" class="ct">// Languages</div>
           <div class="lang-row" style="margin-top:6px">
-            <div class="lang"><span class="ln">English</span><span class="lv">Native</span></div>
-            <div class="lang"><span class="ln">中文 Chinese</span><span class="lv">Fluent</span></div>
-            <div class="lang"><span class="ln">Français</span><span class="lv">Basic</span></div>
+            <div class="lang"><span class="ln">English</span><span data-i18n="k177" class="lv">Native</span></div>
+            <div class="lang"><span class="ln">中文 Chinese</span><span data-i18n="k178" class="lv">Fluent</span></div>
+            <div class="lang"><span class="ln">Français</span><span data-i18n="k179" class="lv">Basic</span></div>
           </div>
         </div>
         <div class="cert-cat">
-          <div class="ct">// Industries &amp; sectors</div>
-          <p>Semiconductor &amp; SoC · Automotive (cockpit / ADAS) · Telecom &amp; 5G · Satellite connectivity · Cloud &amp; AI · IoT · Consumer goods (procurement).</p>
+          <div data-i18n="k180" class="ct">// Industries &amp; sectors</div>
+          <p data-i18n="k181">Semiconductor &amp; SoC · Automotive (cockpit / ADAS) · Telecom &amp; 5G · Satellite connectivity · Cloud &amp; AI · IoT · Consumer goods (procurement).</p>
         </div>
         <div class="cert-cat">
-          <div class="ct">// Education at a glance</div>
-          <p>MBA (IMD, 2026) · MSc Computer Science · BSc Electrical Engineering · BSc Physics, across Switzerland, Taiwan &amp; The Gambia.</p>
+          <div data-i18n="k182" class="ct">// Education at a glance</div>
+          <p data-i18n="k183">MBA (IMD, 2026) · MSc Computer Science · BSc Electrical Engineering · BSc Physics, across Switzerland, Taiwan &amp; The Gambia.</p>
         </div>
       </div>
     </div>
@@ -667,13 +695,13 @@ footer .fl a:hover{color:var(--gold)}
 <section id="certifications">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="eyebrow">Certifications</div>
-      <h2>Strategy, backed by technical credentials.</h2>
-      <p>Continuous learning in strategy and leadership, with the AI, cloud and telecom fluency to lead technology businesses.</p>
+      <div data-i18n="k184" class="eyebrow">Certifications</div>
+      <h2 data-i18n="k185">Strategy, backed by technical credentials.</h2>
+      <p data-i18n="k186">Continuous learning in strategy and leadership, with the AI, cloud and telecom fluency to lead technology businesses.</p>
     </div>
     <div class="cert-grid">
       <div class="certcard reveal">
-        <div class="ch"><div class="ci">📈</div><div class="ct">Business &amp; Strategy</div></div>
+        <div class="ch"><div class="ci">📈</div><div data-i18n="k187" class="ct">Business &amp; Strategy</div></div>
         <ul>
           <li>Understanding Strategic Marketing</li>
           <li>Operations &amp; Process Management</li>
@@ -681,7 +709,7 @@ footer .fl a:hover{color:var(--gold)}
         </ul>
       </div>
       <div class="certcard reveal d1">
-        <div class="ch"><div class="ci">🤖</div><div class="ct">AI, Cloud &amp; Infrastructure</div></div>
+        <div class="ch"><div class="ci">🤖</div><div data-i18n="k188" class="ct">AI, Cloud &amp; Infrastructure</div></div>
         <ul>
           <li>AWS Certified Solutions Architect – Associate</li>
           <li>AI Infrastructure &amp; Operations Fundamentals, NVIDIA</li>
@@ -690,7 +718,7 @@ footer .fl a:hover{color:var(--gold)}
         </ul>
       </div>
       <div class="certcard reveal d2">
-        <div class="ch"><div class="ci">📡</div><div class="ct">5G &amp; Telecom</div></div>
+        <div class="ch"><div class="ci">📡</div><div data-i18n="k189" class="ct">5G &amp; Telecom</div></div>
         <ul>
           <li>5G Core Protocols &amp; Procedures, Ericsson</li>
           <li>5G Core Concepts, Ericsson</li>
@@ -705,9 +733,9 @@ footer .fl a:hover{color:var(--gold)}
 <section id="recognition" class="adv-band">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="eyebrow">Research &amp; recognition</div>
-      <h2>Published, awarded, and giving back.</h2>
-      <p>Peer-reviewed research at the intersection of AI, sensors and human signals, plus a track record of mentoring the next generation.</p>
+      <div data-i18n="k190" class="eyebrow">Research &amp; recognition</div>
+      <h2 data-i18n="k191">Published, awarded, and giving back.</h2>
+      <p data-i18n="k192">Peer-reviewed research at the intersection of AI, sensors and human signals, plus a track record of mentoring the next generation.</p>
     </div>
     <div class="rec-grid">
       <div class="pub-list reveal">
@@ -715,39 +743,39 @@ footer .fl a:hover{color:var(--gold)}
           <div class="yr">2017</div>
           <div>
             <h3>Using Nonverbal Information for Conversation Partner Inference</h3>
-            <div class="ven">EAI IoTaaS 2017</div>
-            <span class="award-tag">★ Best Paper Award</span>
+            <div data-i18n="k193" class="ven">EAI IoTaaS 2017</div>
+            <span data-i18n="k194" class="award-tag">★ Best Paper Award</span>
           </div>
         </article>
         <article class="pub">
           <div class="yr">2017</div>
           <div>
             <h3>Applying Machine Learning to Head-Gesture Recognition using Wearables</h3>
-            <div class="ven">ICAST 2017</div>
+            <div data-i18n="k195" class="ven">ICAST 2017</div>
           </div>
         </article>
         <article class="pub">
           <div class="yr">2017</div>
           <div>
             <h3>Analyzing User Emotions via Physiological Signals</h3>
-            <div class="ven">Peer-reviewed publication</div>
+            <div data-i18n="k196" class="ven">Peer-reviewed publication</div>
           </div>
         </article>
         <article class="pub">
           <div class="yr">2016</div>
           <div>
             <h3>MSc Thesis: Effective Conversation-Partner Inference by Fusing Sound &amp; Text</h3>
-            <div class="ven">National Chiao Tung University · Advised by Prof. Yu-Chee Tseng (IEEE Fellow) · Grade A+</div>
+            <div data-i18n="k197" class="ven">National Chiao Tung University · Advised by Prof. Yu-Chee Tseng (IEEE Fellow) · Grade A+</div>
           </div>
         </article>
       </div>
       <div class="reveal d1">
         <div class="quote">
           <div class="mark">"</div>
-          <p>Ensa has a very proactive attitude with clear control over goals and schedule. Excellent professional performance, consistently provides innovative business ideas.</p>
-          <div class="who"><b>Albert Lin</b> · LinkedIn recommendation</div>
+          <p data-i18n="k198">Ensa has a very proactive attitude with clear control over goals and schedule. Excellent professional performance, consistently provides innovative business ideas.</p>
+          <div data-i18n="k199" class="who"><b>Albert Lin</b> · LinkedIn recommendation</div>
         </div>
-        <div class="community">
+        <div data-i18n="k200" class="community">
           <b style="color:var(--txt)">Community:</b> Digital Lab course instructor at Ericsson, designed a programming curriculum for underprivileged elementary students in Taiwan.
         </div>
       </div>
@@ -759,41 +787,41 @@ footer .fl a:hover{color:var(--gold)}
 <section id="projects">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="eyebrow">Hands-on work</div>
-      <h2>The technical grounding.</h2>
-      <p>Projects that keep my strategy work rooted in how the technology actually works.</p>
+      <div data-i18n="k201" class="eyebrow">Hands-on work</div>
+      <h2 data-i18n="k202">The technical grounding.</h2>
+      <p data-i18n="k203">Projects that keep my strategy work rooted in how the technology actually works.</p>
     </div>
     <div class="proj-grid">
       <div class="proj reveal">
-        <div class="pn">01 · Agentic AI</div>
-        <h3>Source-to-Pay Cockpit</h3>
-        <p>Working prototype of AI agents for procurement on one shared spend base, built for a confidential client project.</p>
-        <span class="ptag" style="margin-top:24px">↳ AI agents · S2P · AWS</span>
+        <div data-i18n="k204" class="pn">01 · Agentic AI</div>
+        <h3 data-i18n="k205">Source-to-Pay Cockpit</h3>
+        <p data-i18n="k206">Working prototype of AI agents for procurement on one shared spend base, built for a confidential client project.</p>
+        <span data-i18n="k207" class="ptag" style="margin-top:24px">↳ AI agents · S2P · AWS</span>
       </div>
       <div class="proj reveal d1">
-        <div class="pn">02 · Platform</div>
-        <h3>Ericsson Network Location Center</h3>
-        <p>Verification platform that won Bronze in Ericsson's internal venture awards.</p>
-        <span class="stat">60%</span>
-        <span class="ptag">↳ verification efficiency gained</span>
+        <div data-i18n="k208" class="pn">02 · Platform</div>
+        <h3 data-i18n="k209">Ericsson Network Location Center</h3>
+        <p data-i18n="k210">Verification platform that won Bronze in Ericsson's internal venture awards.</p>
+        <span data-i18n="k211" class="stat">60%</span>
+        <span data-i18n="k212" class="ptag">↳ verification efficiency gained</span>
       </div>
       <div class="proj reveal d2">
-        <div class="pn">03 · Applied ML</div>
-        <h3>Fitness-Band Activity Detection</h3>
-        <p>Machine-learning system classifying human activity from wearable sensor data.</p>
-        <span class="ptag" style="margin-top:24px">↳ ML · wearables · sensors</span>
+        <div data-i18n="k213" class="pn">03 · Applied ML</div>
+        <h3 data-i18n="k214">Fitness-Band Activity Detection</h3>
+        <p data-i18n="k215">Machine-learning system classifying human activity from wearable sensor data.</p>
+        <span data-i18n="k216" class="ptag" style="margin-top:24px">↳ ML · wearables · sensors</span>
       </div>
       <div class="proj reveal d3">
-        <div class="pn">04 · Deep Learning</div>
-        <h3>Stock-Market Forecasting</h3>
-        <p>LSTM &amp; DNN models for financial time-series prediction.</p>
-        <span class="ptag" style="margin-top:24px">↳ LSTM · DNN · forecasting</span>
+        <div data-i18n="k217" class="pn">04 · Deep Learning</div>
+        <h3 data-i18n="k218">Stock-Market Forecasting</h3>
+        <p data-i18n="k219">LSTM &amp; DNN models for financial time-series prediction.</p>
+        <span data-i18n="k220" class="ptag" style="margin-top:24px">↳ LSTM · DNN · forecasting</span>
       </div>
       <div class="proj reveal d4">
-        <div class="pn">05 · NLP</div>
-        <h3>Movie-Title Generation</h3>
-        <p>Sequence-to-sequence deep-learning model generating titles from plot text.</p>
-        <span class="ptag" style="margin-top:24px">↳ Seq2Seq · NLP</span>
+        <div data-i18n="k221" class="pn">05 · NLP</div>
+        <h3 data-i18n="k222">Movie-Title Generation</h3>
+        <p data-i18n="k223">Sequence-to-sequence deep-learning model generating titles from plot text.</p>
+        <span data-i18n="k224" class="ptag" style="margin-top:24px">↳ Seq2Seq · NLP</span>
       </div>
     </div>
   </div>
@@ -802,12 +830,12 @@ footer .fl a:hover{color:var(--gold)}
 <!-- CONTACT -->
 <section id="contact" class="cta">
   <div class="wrap">
-    <div class="eyebrow reveal" style="justify-content:center">Let's talk</div>
-    <h2 class="reveal d1">Ready to lead strategy, growth and transformation.</h2>
-    <p class="reveal d2">Open to strategy, business-development and leadership roles in technology-driven companies, globally. Let's start a conversation.</p>
+    <div data-i18n="k225" class="eyebrow reveal" style="justify-content:center">Let's talk</div>
+    <h2 data-i18n="k226" class="reveal d1">Ready to lead strategy, growth and transformation.</h2>
+    <p data-i18n="k227" class="reveal d2">Open to strategy, business-development and leadership roles in technology-driven companies, globally. Let's start a conversation.</p>
     <div class="cta-row reveal d2">
-      <a href="mailto:ensa.bajo@mba.imd.org" class="btn btn-primary">✉ ensa.bajo@mba.imd.org</a>
-      <a href="https://www.linkedin.com/in/ensa-bajo-6827a3104/" target="_blank" rel="noopener" class="btn btn-ghost">in · LinkedIn</a>
+      <a data-i18n="k228" href="mailto:ensa.bajo@mba.imd.org" class="btn btn-primary">✉ ensa.bajo@mba.imd.org</a>
+      <a data-i18n="k229" href="https://www.linkedin.com/in/ensa-bajo-6827a3104/" target="_blank" rel="noopener" class="btn btn-ghost">in · LinkedIn</a>
     </div>
   </div>
 </section>
@@ -819,7 +847,7 @@ footer .fl a:hover{color:var(--gold)}
       <a href="https://www.linkedin.com/in/ensa-bajo-6827a3104/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="tel:+41782134878">+41 78 213 4878</a>
     </div>
-    <div>© <span id="yr"></span> Ensa Bajo · Strategy &amp; Commercial Leadership · Technology, Telecom &amp; AI · Lausanne, Switzerland</div>
+    <div data-i18n="k230">© <span id="yr"></span> Ensa Bajo · Strategy &amp; Commercial Leadership · Technology, Telecom &amp; AI · Lausanne, Switzerland</div>
   </div>
 </footer>
 
@@ -846,5 +874,7 @@ const cu=new IntersectionObserver((es)=>{es.forEach(e=>{
 // Real values are in the HTML for no-JS / link previews; reset to 0 only when JS will animate them.
 document.querySelectorAll('[data-count]').forEach(el=>{el.textContent='0';cu.observe(el)});
 </script>
+<script src="i18n.js"></script>
+<script src="analytics.js"></script>
 </body>
 </html>
